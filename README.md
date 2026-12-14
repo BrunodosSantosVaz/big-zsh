@@ -181,6 +181,24 @@ Todos vêm dos repositórios configurados no `pacman`. Nada é baixado por `curl
 | `h` | `h COMANDO` | Mostra a ajuda do comando com destaque do `bat` |
 | `=` | `= 2+2` | Calculadora com `qalc` |
 
+### Agentes de IA com ai-memory
+
+Ativado só quando o comando `ai-memory` está instalado. O `ia` abre Claude, Codex, Antigravity e outros agentes com a mesma memória, e `ia -h` mostra a ajuda completa.
+
+| Atalho | O que faz |
+|---|---|
+| `ia` | Continua nesta pasta com o último agente usado |
+| `ia cl` · `ia cx` · `ia ag` | Escolhe o agente: Claude, Codex ou Antigravity (também `gm` Gemini, `oc` OpenCode, `cp` Copilot) |
+| `ia -c` | Continua o último trabalho, de qualquer pasta e agente |
+| `ia -n [NOME]` | Sessão nova; com `NOME`, cria uma frente de trabalho nova |
+| `ia -w NOME` | Abre a frente de trabalho `NOME`, criando se não existir |
+| `ia -y` | Modo YOLO: o agente não pede permissão |
+| `ia -j` | Roda isolado no [ai-jail](https://github.com/akitaonrails/ai-jail) |
+| `ia -p` · `ia -r` | Escolhe o projeto ou a sessão numa lista |
+| `ias` · `iab TERMO` · `iar` · `iad` | Status, busca na memória, páginas recentes e conferência da captura |
+
+As letras podem ser juntadas (`ia cx -ny`, `ia -cy`). Para passar argumentos ao agente, use `--`: `ia cl -- --model opus`. No `local.zsh`, `IA_PADRAO=claude` escolhe o agente padrão e `IA_IDIOMA=en` troca o idioma das mensagens.
+
 ### Integrações opcionais
 
 - **[fzf](https://github.com/junegunn/fzf)**: atalhos de teclado e completions.
@@ -197,7 +215,7 @@ flowchart TB
   RC["~/.zshrc<br/>bloco big-zsh"] --> E["big-zsh.zsh"]
   E --> C["/usr/share/zsh/biglinux-zsh-config"]
   E --> P["/usr/share/zsh/biglinux-zsh-prompt"]
-  E --> M["Módulos 00–08<br/>init · plugins · aliases · funções<br/>env · teclas · grc · terminal"]
+  E --> M["Módulos 00–09<br/>init · plugins · aliases · funções<br/>env · teclas · grc · terminal · ai-memory"]
   M --> L["~/.config/big-zsh/local.zsh<br/>carregado por último"]
 ```
 
@@ -218,6 +236,7 @@ big-zsh/
 ├── 06-keybindings.zsh   Edição estilo Emacs
 ├── 07-grc.zsh           Cores do grc-rs (opcional)
 ├── 08-terminal.zsh      Integração do terminal
+├── 09-ai-memory.zsh     Atalho ia para agentes de IA (opcional)
 ├── install-deps.sh      Instalador principal
 ├── setup-zshrc.sh       Adiciona o bloco ao .zshrc com backup
 ├── uninstall.sh         Remove o bloco do .zshrc com backup
